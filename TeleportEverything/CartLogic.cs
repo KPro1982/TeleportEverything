@@ -56,7 +56,7 @@ namespace TeleportEverything
         internal static bool CartIsTeleportable(Vagon cart)
         {
             var inventory = GetCartInventory(cart);
-            return inventory?.IsTeleportable() == true;
+            return inventory?.IsTeleportable(allowAllItems: false) == true;
         }
 
         internal static bool CanTransportCarts()

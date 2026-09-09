@@ -58,7 +58,7 @@ namespace TeleportEverything
                         continue;
                     }
 
-                    InventoryGrid.Element element = __instance.GetElement(item.m_gridPos.x, item.m_gridPos.y, width);
+                    var element = __instance.GetElement(item.m_gridPos.x, item.m_gridPos.y, width);
                     if (IsDragonEgg(item))
                     {
                         element.m_noteleport.enabled = !DragonEggsEnabled();
@@ -71,7 +71,7 @@ namespace TeleportEverything
             }
         }
          
-        [HarmonyPatch(typeof(ItemData), nameof(ItemData.GetTooltip), typeof(ItemData), typeof(int), typeof(bool), typeof(float), typeof(int))]
+        [HarmonyPatch(typeof(ItemData), nameof(ItemData.GetTooltip), typeof(ItemData), typeof(int), typeof(bool), typeof(float), typeof(int), typeof(bool))]
         public class GetTooltip_Patch
         {
             private static void Postfix(ItemData item, ref string __result)
