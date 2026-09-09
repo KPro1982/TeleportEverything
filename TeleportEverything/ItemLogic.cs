@@ -19,7 +19,7 @@ namespace TeleportEverything
         }
         public static void ApplyTax(Player player)
         {
-            if (!player.IsTeleportable() || ZoneSystem.instance.GetGlobalKey("noportals")) //avoid fee if player is not teleportable
+            if (!player.IsTeleportable(allowAllItems: false) || ZoneSystem.instance.GetGlobalKey("noportals")) //avoid fee if player is not teleportable
             {
                 return;
             }
